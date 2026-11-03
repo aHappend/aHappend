@@ -2,7 +2,7 @@
 
 Undergraduate at **Nanjing University** (VLSI Design & System Integration), graduating in 2027.
 
-I work on **AI accelerator architecture, hardware-software co-design, and evidence-driven RTL engineering** — connecting workload mapping and scheduling with persistent AI engineering systems.
+I work on **AI accelerator architecture, RISC-V systems, and hardware-software co-design** — connecting workload mapping and communication-aware scheduling with RTL implementation and reproducible verification.
 
 [Personal website](https://ahappend.github.io/) · [Vulcan portfolio](https://ahappend.github.io/vulcan/) · [Public RTL Showcase](https://github.com/aHappend/vulcan-showcase)
 
@@ -15,7 +15,7 @@ I work on **AI accelerator architecture, hardware-software co-design, and eviden
 | Period | Experience |
 | --- | --- |
 | **Sep–Dec 2026** | **Microsoft Research Asia (MSRA)** — Research Intern, Systems Research Group, Beijing. [Group website ↗](https://www.microsoft.com/en-us/research/group/systems-research-group-asia/) |
-| **Jan–May 2027** | **Nanyang Technological University (NTU), Singapore** — Government-Sponsored Visiting Undergraduate. [Program website ↗](https://www.ntu.edu.sg/education/student-exchanges/exchange-programmes/inbound-programmes) |
+| **Jan–May 2027** | **Nanyang Technological University (NTU), Singapore** — Selected for an upcoming government-sponsored undergraduate exchange. [Program website ↗](https://www.ntu.edu.sg/education/student-exchanges/exchange-programmes/inbound-programmes) |
 
 ## Research & Engineering
 
@@ -27,27 +27,34 @@ With **Argus AI Team**, I contribute to [Argus / Microsoft](https://github.com/m
 
 ### Vulcan — independent project
 
-[Vulcan](https://ahappend.github.io/vulcan/) is an independent AI-native hardware engineering project, **not part of Argus AI Team**. It connects scoped RTL implementation, verification, independent review and reproducible delivery. Its public portfolio includes ANVIL E/Q, RIVET/BILLET, SABLE and ten component IPs.
+[Vulcan](https://ahappend.github.io/vulcan/) is my independent AI-native hardware engineering project, **not part of Argus AI Team**. It connects scoped RTL implementation, verification, independent review and reproducible delivery across **eight hardware families**, with SABLE and ten component IPs as supplementary projects. Functional simulation, static timing and design-specific board execution are reported separately.
 
-### AI accelerator families
+### Accelerators and RISC-V systems
 
 | Family | Focus and public evidence |
 | --- | --- |
 | **[ACE-2](https://github.com/aHappend/ace-2) / [ACE-3 MP](https://github.com/aHappend/ace-3)** | W4A8 persistent RTL dialogue and native AWQ W4A16 research. ACE-2 has accepted two-turn, four-token-per-turn simulation with 24 retained K/V layers and zero mismatches. ACE-3 has verified G128 projection and bounded FP16-boundary blocks; full-regression, full-model and hardware acceptance remain open. |
-| **ANVIL — [Q (Quantized LLMs)](https://github.com/aHappend/anvil-q) / [E (Multimodal Embeddings)](https://github.com/aHappend/anvil-e)** | Synthesizable `100 MHz+` SystemVerilog accelerators verified on Intel Arria 10 GX PCIe Gen3x8 HIL with dual-track IEEE/ACM reports. **Anvil-Q1** (`Qwen2.5-0.5B-Instruct-AWQ`, `108.48 MHz`) & **Anvil-Q2** (`Qwen2.5-1.5B-Instruct-AWQ`, 1/2/4-bank + INT8 KV-Cache, `101.39 MHz`); **Anvil-E1/E2/E3** (`google/embeddinggemma-2` Text, Vision+Text & Audio+Vision+Text Trimodal, `107.31–111.63 MHz`). |
+| **ANVIL — [Q](https://github.com/aHappend/anvil-q) / [E](https://github.com/aHappend/anvil-e)** | Embeddings and quantized inference. Original E1–E3/Q1 retain bounded workload HIL; Q1 executes Q16.16 after binary16 storage conversion. QN1/EN1 now integrate native-model tops with numerical/smoke or contract checks, not end-to-end model acceptance. D1 has functional/STA records; D2 has initial numerical receipts. |
+| **[HAMMER-V](https://github.com/aHappend/hammer-v)** | Five-stage RV64IM/RV64IMA research through privilege, caches and Sv39. **V4 reaches Linux 6.6.1 minimal user-space `/init` in Verilator RTL simulation**; V5 integrates core/SoC/top with scoped behavioral/synthesis checks. The V4 run ends in a PID 1 exit panic, not an interactive shell or FPGA Linux boot. |
 
 ACE organization mirrors: [ACE-2](https://github.com/Argus-AiTeam/ace-2) · [ACE-3](https://github.com/Argus-AiTeam/ace-3).
 
-### Reusable RTL families
+### Reusable RTL and integration families
 
-**RIVET & BILLET** are presented together, with generations kept inside their repositories:
+Generations stay within their families rather than being counted as fabricated chips:
 
 | Family | Product lines |
 | --- | --- |
-| **RIVET** | [A — AES/GCM, key/context management and DMA](https://github.com/aHappend/rivet-a) · [H — SHA/HMAC and saved hashing contexts](https://github.com/aHappend/rivet-h) |
-| **BILLET** | [T — FFT/IFFT and spectral analysis](https://github.com/aHappend/billet-t) · [F — programmable FIR/IIR filtering](https://github.com/aHappend/billet-f) |
+| **RIVET** | [A — AES/GCM](https://github.com/aHappend/rivet-a) · [H — hashing and NTT/ML-DSA](https://github.com/aHappend/rivet-h); H4/H5 publish RTL, tests and reports, without raw public STA/board receipts. |
+| **BILLET** | [T — FFT/IFFT](https://github.com/aHappend/billet-t) · [F — filtering and audio](https://github.com/aHappend/billet-f); F5 adds eight-microphone beamforming/NLMS RTL, without measured acoustic hardware-performance claims. |
+| **[SWAGE-S](https://github.com/aHappend/swage-s)** | Imaging through bounded programmable detection; S4/S5 publish functional and positive 100 MHz post-fit timing records, not pretrained-model accuracy or board image-workload acceptance. |
+| **BELLOWS — [L](https://github.com/aHappend/bellows-l) / [N](https://github.com/aHappend/bellows-n)** | Codec and networking RTL through L5/N5, including bounded Zstandard and custom MoE dispatch. L4 has positive STA; L5 synthesis timed out and N4/N5 retain hold violations. |
+| **[CRUCIBLE-G](https://github.com/aHappend/crucible-g)** | Rasterization through bounded LBVH/ray queries and SVGF; G4/G5 have functional and positive 100 MHz STA records, not hardware-rendered FPS measurements. |
+| **[FURNACE-X](https://github.com/aHappend/furnace-x)** | Heterogeneous integration through X4, including CPU/MMIO behavioral checks. Shared telemetry is not per-SoC board or Linux acceptance. The old networking line moved to BELLOWS-N and is not counted twice. |
 
-All 12 generations across **RIVET-A (`A1..A3`)**, **RIVET-H (`H1..H3`)**, **BILLET-T (`T1..T3`)**, and **BILLET-F (`F1..F3`)** achieve `100 MHz+` Quartus 17.1 STA timing closure (`107.47–210.22 MHz`) and physical Intel Arria 10 GX PCIe Gen3x8 HIL verification, accompanied by monolingual dual-track academic and developer PDF reports. [SABLE](https://github.com/aHappend/sable) provides 4-stream reliable message transport, and [Vulcan Showcase](https://github.com/aHappend/vulcan-showcase) indexes all 17 verified chips and 10 reusable SystemVerilog IP cores.
+**Evidence snapshot: November 3, 2026, 22:52 UTC+8.** Q4, N4/N5 and X3 retain negative hold slack despite `passed` labels. Shared SoftReg vector/telemetry records do not bind every named design to its own bitstream or CPU boot trace. See the [portfolio's source and evidence notes](https://ahappend.github.io/vulcan/) and the [pinned V4 Linux log](https://github.com/aHappend/hammer-v/blob/5f7c704b32792158930edf9912cf8fe117f6656b/chips/hammer_v4/evidence/uart_linux_boot.log); publication is not blanket hardware signoff.
+
+[SABLE](https://github.com/aHappend/sable) explores four-stream reliable message transport. [Vulcan Showcase](https://github.com/aHappend/vulcan-showcase) indexes public engineering packages and **ten reusable SystemVerilog IPs**, not a count of physically verified chips.
 
 ### Hardware foundations
 
