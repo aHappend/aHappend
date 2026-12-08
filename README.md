@@ -29,6 +29,11 @@ With **Argus AI Team**, I contribute to [Argus / Microsoft](https://github.com/m
 
 [Vulcan](https://ahappend.github.io/vulcan/) is my independent AI-native hardware engineering project, **not part of Argus AI Team**. It connects scoped RTL implementation, verification, independent review and reproducible delivery across **eight hardware families**, with SABLE and ten component IPs as supplementary projects. Functional simulation, static timing and design-specific board execution are reported separately.
 
+**Vulcan 7 results (Dec 2026, board-measured on an Intel Arria 10 GX1150 with dual DDR4):**
+
+- 11 natural-language hardware orders delivered to passing board runs — from MMIO kernels and DDR canaries to a W4G128 GEMV at 85.8% of the DDR bandwidth bound and an INT8 GEMM at 818.96 GOPS (99.97% of the 1,024-DSP array peak at 200 MHz).
+- An agent-built Qwen3-0.6B decoder accelerator closed four-corner timing in the full device shell and reached a board-measured decode throughput of 90 tok/s at context 32 (62 tok/s at context 900), using 85% of the board's 34 GB/s DDR bandwidth; end-to-end correctness sign-off is in progress.
+
 ### Accelerators and RISC-V systems
 
 | Family | Focus and public evidence |
